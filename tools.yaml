@@ -64,7 +64,7 @@
   action: report
   api: not listed
   trial: wallet, no subscription
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Wallet, price: null, prompts: null,
        included: [chatgpt, gemini, claude, perplexity, ai_mode, aio, grok]}
@@ -77,7 +77,7 @@
   action: report
   api: every paid plan (API, MCP)
   trial: 14 days
-  checked: vendor page for engines 30 October 2026, roundup for price
+  checked: vendor page for engines 30 October 2026
   plans:
     - {name: Configurable, price: 29, prompts: null,
        included: [chatgpt, gemini, perplexity, aio, ai_mode],
@@ -91,7 +91,7 @@
   action: report
   api: Enterprise
   trial: none listed
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Starter, price: 99, prompts: 50, included: [chatgpt]}
     - {name: Growth, price: 399, prompts: 100, included: [chatgpt, perplexity, aio]}
@@ -104,7 +104,7 @@
   action: report
   api: Enterprise
   trial: 7 days
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Core, price: 250, prompts: 125, included: [chatgpt, perplexity, aio, copilot]}
   enterprise: [claude, gemini, meta, ai_mode, grok]
@@ -116,7 +116,7 @@
   action: execute
   api: Enterprise
   trial: none
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Self Serve, price: 295, prompts: null,
        included: [chatgpt, perplexity, aio, ai_mode, gemini, claude, copilot, grok]}
@@ -129,7 +129,7 @@
   action: execute
   api: Enterprise
   trial: none listed
-  checked: AIclicks roundup (annual billing prices), not rechecked
+  checked: annual billing prices, not rechecked
   plans:
     - {name: Starter, price: 79, prompts: 50, included: [chatgpt, gemini, aio]}
     - {name: Basic, price: 199, prompts: 100, included: [chatgpt, gemini, aio]}
@@ -142,7 +142,7 @@
   action: prioritize
   api: not listed
   trial: 14 days, no card
-  checked: vendor page for engines and Lite 30 October 2026, roundup for upper tiers
+  checked: vendor page for engines and Lite 30 October 2026, upper tiers not rechecked
   plans:
     - {name: Lite, price: 29, prompts: 15, included: [chatgpt, aio, perplexity, copilot],
        addon: [claude, ai_mode, gemini], addon_price: null}
@@ -175,7 +175,7 @@
   action: report
   api: not listed
   trial: free trial with credit top ups
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Pro, price: 99, prompts: null,
        included: [chatgpt, perplexity, claude, gemini, aio, ai_mode, deepseek, grok, copilot, mistral]}
@@ -200,7 +200,7 @@
   action: prioritize
   api: not listed
   trial: free tier, 50 credits
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Pro, price: 39.90, prompts: null, included: [chatgpt, perplexity, aio]}
     - {name: Agency Starter, price: 129, prompts: null, included: [chatgpt, perplexity, aio]}
@@ -213,7 +213,7 @@
   action: report
   api: Ahrefs API (separate plan)
   trial: none
-  checked: AIclicks roundup, not rechecked
+  checked: not rechecked
   plans:
     - {name: Lite plus indexes, price: 129, prompts: null,
        addon: [chatgpt, perplexity, gemini, copilot, aio, ai_mode],

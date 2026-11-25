@@ -6,9 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  CLIENT_DOMAIN: aiclicks.io
-
 jobs:
   table:
     name: Generated tables match tools.yaml
