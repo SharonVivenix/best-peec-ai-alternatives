@@ -237,3 +237,4 @@ MIT. See [LICENSE](LICENSE).
 - [best-ai-search-engines](https://github.com/SharonVivenix/best-ai-search-engines): Best AI search engines and the best AI search visibility tool, routed by job with a Python tool picker and comparison table.
 - [best-ai-search-monitoring-tools-for-chatgpt](https://github.com/SharonVivenix/best-ai-search-monitoring-tools-for-chatgpt): Best AI search monitoring tools for ChatGPT compared by collection method and data access, plus a Node script that parses answer rank.
 - [best-ai-seo-tools](https://github.com/SharonVivenix/best-ai-seo-tools): Best AI SEO tools to try in 2027, filed by stack layer: fetch, markup, measure, create.
+- [best-tools-for-tracking-llm-visibility](https://github.com/SharonVivenix/best-tools-for-tracking-llm-visibility): LLM visibility tools filtered by four questions with a shell script.
