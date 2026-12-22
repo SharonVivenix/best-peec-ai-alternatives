@@ -5,7 +5,7 @@
   </a>
 </p>
 
-Most lists of [Peec AI alternatives](https://aiclicks.io/blog/best-peec-ai-alternatives) compare engine counts copied from pricing pages. That number does not decide anything. What decides it is whether a plan covers the specific engines your buyers use, at your prompt volume, without a sales call, and what it costs once the add ons are in. That is a constraint problem, so this repo treats it as one.
+Most lists of [Peec AI alternatives](https://aiclicks.io/) compare engine counts copied from pricing pages. That number does not decide anything. What decides it is whether a plan covers the specific engines your buyers use, at your prompt volume, without a sales call, and what it costs once the add ons are in. That is a constraint problem, so this repo treats it as one.
 
 It ships three small Python scripts and one data file. `engine_diff.py` tells you which engines are worth tracking at all, from a handful of manual checks. `solve.py` takes that engine list plus a prompt count and returns the cheapest self serve plan per tool that satisfies it, or the exact engine that blocks it. `peec_credits.py` models Peec's agency credit pool, for teams deciding whether to stay. All plan facts live in [tools.yaml](tools.yaml) and both README tables are generated from it.
 
