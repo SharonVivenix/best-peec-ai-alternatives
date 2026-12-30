@@ -40,6 +40,8 @@ def engine_status(tool: dict, engine: str) -> str:
 
 
 def entry_engines(plan: dict) -> str:
+    if plan.get("quoted"):
+        return "set in contract"
     if plan.get("choose"):
         return f"pick {plan['choose']} of {len(plan['pool'])}"
     inc, add = len(plan.get("included", [])), len(plan.get("addon", []))
@@ -54,8 +56,9 @@ def overview(tools: list[dict]) -> str:
     for t in tools:
         p = t["plans"][0]
         prompts = p["prompts"] if p.get("prompts") is not None else "credits or config"
+        prompts = "set in contract" if p.get("quoted") else prompts
         rows.append(
-            f"| [{t['name']}]({t['url']}) | {p['name']} | {money(p.get('price'), t['currency'])} "
+            f"| [{t['name']}]({t['url']}) | {p['name']} | {'custom quote' if p.get('quoted') else money(p.get('price'), t['currency'])} "
             f"| {prompts} | {entry_engines(p)} | {engine_status(t, 'claude')} "
             f"| {ACTION[t['action']]} | {t['checked']} |")
     return "\n".join(rows)

@@ -89,7 +89,8 @@ def solve_tool(tool: dict, need: set[str], prompts: int) -> dict:
         r = fit_plan(plan, need, prompts)
         if r["ok"]:
             return {"tool": tool["name"], "id": tool["id"], "plan": plan["name"],
-                    "currency": tool["currency"], "list_price": plan.get("price"), **r}
+                    "currency": tool["currency"], "list_price": plan.get("price"),
+                    "addon_note": plan.get("addon_note"), **r}
         # an engine is only truly blocked if no self serve plan offers it
         here = set(r.get("blocked", []))
         blocked = here if blocked is None else blocked & here
@@ -137,7 +138,7 @@ def describe(r: dict) -> tuple[str, str, str]:
     if r["addons"]:
         note.append(f"add on: {names(r['addons'])}")
     if r["cost"] is None and r["list_price"] is not None:
-        note.append("add on price not published")
+        note.append(r.get("addon_note") or "add on price not published")
     if not r["capped"]:
         note.append("prompt volume set by credits or config")
     cost = r["cost"] if r["cost"] is not None else r["list_price"]

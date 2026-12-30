@@ -38,7 +38,7 @@ Python 3.9 or newer. PyYAML is the only dependency.
 
 Peec is a well built tracker and for plenty of teams it is the right one. Three limits show up again and again in the reasons people go looking for an alternative, and all three are mechanical rather than a matter of taste.
 
-**Model slots.** Every brand plan (Starter $95, Pro $245, Advanced $495 per month, at 50, 150 and 350 prompts) lets you choose 3 models from ChatGPT, AI Mode, AI Overviews, Copilot, Gemini, Perplexity and Naver AI. A fourth model from that list is an add on. Claude, Grok, DeepSeek, Qwen, Mistral and Meta are collected through their APIs and sit on Enterprise only. If your buyers ask Claude, no brand plan upgrade fixes it. A dedicated [Claude rank tracking](https://aiclicks.io/trackers/claude-ai-tracker) setup or a different vendor does.
+**Model slots.** Every brand plan (Starter $95, Pro $245, Advanced $495 per month, at 50, 150 and 350 prompts) lets you choose 3 models from ChatGPT, AI Mode, AI Overviews, Copilot, Gemini, Perplexity and Naver AI. A fourth model from that list is an add on at $35 a month on Starter, $85 on Pro and $165 on Advanced, less on annual billing. Claude, Grok, DeepSeek, Qwen, Mistral and Meta are collected through their APIs and sit on Enterprise only. If your buyers ask Claude, no brand plan upgrade fixes it. A dedicated [Claude rank tracking](https://aiclicks.io/trackers/claude-ai-tracker) setup or a different vendor does.
 
 **Actions ends at a ranked list.** Peec's Actions feature groups cited sources into clusters, scores each opportunity from 1 to 3 and splits the result into on page and off page work. It is included on every plan and it is better than what most trackers ship. Peec is also clear that you create the content yourself. A team with a writer and someone doing outreach will be fine with that. A team of one ends up with a second backlog.
 
@@ -89,22 +89,22 @@ python solve.py --engines chatgpt,claude,gemini,perplexity --prompts 100
 | Rankscale AI | Pro | €99 | prompt volume set by credits or config |
 | PromptMonitor | Pro | $149 |  |
 | AIclicks | Pro | $189 |  |
-| AthenaHQ | Self Serve | $295 | prompt volume set by credits or config |
-| AI Rank Checker | Wallet | usage priced | prompt volume set by credits or config |
-| AI Peekaboo | Configurable | $29 + add ons | add on: Claude, add on price not published, prompt volume set by credits or config |
-| Otterly AI | Standard | $189 + add ons | add on: Claude, Gemini, add on price not published |
-| Ahrefs Brand Radar | none | n/a | Claude not offered |
+| AthenaHQ | Starter | $295 | prompt volume set by credits or config |
+| AI Rank Checker | Growth | $499 |  |
+| Ahrefs Brand Radar | Lite plus indexes | $828 | add on: ChatGPT, Claude, Gemini, Perplexity, prompt volume set by credits or config |
+| AI Peekaboo | Configurable | $30 + add ons | add on: Claude, $0.20 per check, prompt volume set by credits or config |
 | Gauge | none | n/a | Claude, Gemini, Perplexity Enterprise only |
-| Geneo | none | n/a | Claude, Gemini not offered |
+| Geneo | none | n/a | Claude not offered |
+| Otterly AI | none | n/a | Premium: needs 4 picks, plan allows 3 |
 | Peec AI | none | n/a | Claude Enterprise only |
-| Profound | none | n/a | Claude, Gemini Enterprise only |
-| Scrunch AI | none | n/a | Claude, Gemini Enterprise only |
-| Writesonic | none | n/a | Claude, Perplexity Enterprise only |
+| Profound | none | n/a | ChatGPT, Claude, Gemini, Perplexity Enterprise only |
+| Scrunch AI | none | n/a | Claude Enterprise only |
+| Writesonic | none | n/a | Claude Enterprise only |
 <!-- FIT:END -->
 
-Seven of fourteen tools cannot meet this requirement on any self serve plan, and in every case Claude is one of the reasons. Rows with a fixed price sort first, then rows whose final price depends on an unpublished add on or on usage, then the misses. Prices stay in the vendor's own currency, so the euro row is not converted.
+Seven of fourteen tools cannot meet this requirement on any self serve plan. For six of them Claude is one of the reasons. Otterly is the exception, since it offers Claude on every plan but stops at three engines. Rows with a fixed price sort first, then rows whose final price depends on usage, then the misses. Prices stay in the vendor's own currency, so the euro row is not converted.
 
-Drop Claude from the list and the picture changes: `--engines chatgpt,perplexity,gemini,aio --prompts 40` puts AI Peekaboo at $29, PromptMonitor Growth at $79 and Peec Starter at $95 plus one add on. That swing is the whole argument for doing step 1 first.
+Drop Claude from the list and the picture changes: `--engines chatgpt,perplexity,gemini,aio --prompts 40` puts AI Peekaboo at $30, Geneo at $39.90, PromptMonitor Growth at $79 and Peec Starter at $130 with one add on. That swing is the whole argument for doing step 1 first.
 
 ### How the solver decides
 
@@ -123,50 +123,50 @@ flowchart TD
     C --> OK[check prompt cap, then price]
 ```
 
-`included` engines come with the plan. `pool` plus `choose` models the pick N of M design that Peec and AIclicks use. `addon` engines cost extra, at `addon_price` each, capped at `addon_bundle` where a vendor sells a bundle (Ahrefs prices six indexes at $699 instead of six times $199). Anything left over is blocked, and the tool's `enterprise` list decides whether the note says "Enterprise only" or "not offered". An engine counts as blocked only if no self serve plan of that tool offers it, so a cheap plan's gap is never reported as the tool's gap.
+`included` engines come with the plan. `pool` plus `choose` models the pick N of M design that Peec and AIclicks use. `addon` engines cost extra, at `addon_price` each, capped at `addon_bundle` where a vendor sells a bundle (Ahrefs sells every index for $699 instead of $199 each). Anything left over is blocked, and the tool's `enterprise` list decides whether the note says "Enterprise only" or "not offered". An engine counts as blocked only if no self serve plan of that tool offers it, so a cheap plan's gap is never reported as the tool's gap.
 
 ## The data
 
 <!-- TABLE:START -->
 | Tool | Entry plan | Price | Prompts | Engines on entry plan | Claude | After the data | Facts from |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Peec AI](https://peec.ai/pricing) | Starter | $95 | 50 | pick 3 of 7 | Enterprise only | Ranks opportunities | vendor pricing page, 30 October 2026 |
-| [AIclicks](https://aiclicks.io/pricing) | Starter | $59 | 30 | pick 3 of 13 | one of your picks (Starter) | Ships work | vendor pricing page, 30 October 2026 |
-| [AI Rank Checker](https://airankchecker.net/) | Wallet | usage priced | credits or config | 7 | included (Wallet) | Reports | not rechecked |
-| [AI Peekaboo](https://aipeekaboo.com/pricing) | Configurable | $29 | credits or config | 5 + 2 add on | add on (Configurable) | Reports | vendor page for engines 30 October 2026 |
-| [Profound](https://www.tryprofound.com/pricing) | Starter | $99 | 50 | 1 | Enterprise only | Reports | not rechecked |
-| [Scrunch AI](https://scrunch.com/pricing) | Core | $250 | 125 | 4 | Enterprise only | Reports | not rechecked |
-| [AthenaHQ](https://www.athenahq.ai/pricing) | Self Serve | $295 | credits or config | 8 | included (Self Serve) | Ships work | not rechecked |
-| [Writesonic](https://writesonic.com/pricing) | Starter | $79 | 50 | 3 | Enterprise only | Ships work | annual billing prices, not rechecked |
-| [Otterly AI](https://otterly.ai/pricing) | Lite | $29 | 15 | 4 + 3 add on | add on (Lite) | Ranks opportunities | vendor page for engines and Lite 30 October 2026, upper tiers not rechecked |
-| [PromptMonitor](https://promptmonitor.io/pricing) | Starter | $39 | 25 | 3 | included (Growth) | Reports | vendor pricing page, 30 October 2026 |
-| [Rankscale AI](https://rankscale.ai/pricing) | Pro | €99 | credits or config | 10 | included (Pro) | Reports | not rechecked |
-| [Gauge](https://www.withgauge.com/pricing) | Growth | $599 | 600 | 3 | Enterprise only | Ships work | vendor pricing page, 30 October 2026 |
-| [Geneo](https://geneo.app/) | Pro | $39.90 | credits or config | 3 | not offered | Ranks opportunities | not rechecked |
-| [Ahrefs Brand Radar](https://ahrefs.com/brand-radar) | Lite plus indexes | $129 | credits or config | 6 as add ons | not offered | Reports | not rechecked |
+| [Peec AI](https://peec.ai/pricing) | Starter | $95 | 50 | pick 3 of 7 | Enterprise only | Ranks opportunities | vendor pricing page, 30 December |
+| [AIclicks](https://aiclicks.io/pricing) | Starter | $59 | 30 | pick 3 of 13 | one of your picks (Starter) | Ships work | vendor pricing page, 30 December |
+| [AI Rank Checker](https://airankchecker.net/) | Growth | $499 | 150 | pick 5 of 8 | one of your picks (Growth) | Ships work | vendor pricing page, 30 December |
+| [AI Peekaboo](https://aipeekaboo.com/pricing) | Configurable | $30 | credits or config | 7 + 1 add on | add on (Configurable) | Reports | vendor pricing page, 30 December |
+| [Profound](https://www.tryprofound.com/pricing) | Enterprise | custom quote | set in contract | set in contract | Enterprise only | Reports | vendor pricing page, 30 December |
+| [Scrunch AI](https://scrunch.com/pricing) | Core | $250 | 125 | 8 | Enterprise only | Reports | vendor pricing page, 30 December |
+| [AthenaHQ](https://www.athenahq.ai/pricing) | Starter | $295 | credits or config | 8 | included (Starter) | Ships work | vendor pricing page, 30 December |
+| [Writesonic](https://writesonic.com/pricing) | Essentials | $99 | 50 | pick 3 of 9 | Enterprise only | Ships work | vendor pricing page, 30 December |
+| [Otterly AI](https://otterly.ai/pricing) | Lite | $29 | 20 | pick 3 of 11 | one of your picks (Lite) | Ranks opportunities | vendor pricing page, 30 December, dollar prices carried over |
+| [PromptMonitor](https://promptmonitor.io/pricing) | Starter | $39 | 25 | 3 | included (Growth) | Reports | vendor pricing page, 30 December |
+| [Rankscale AI](https://rankscale.ai/pricing) | Pro | €99 | credits or config | 10 | included (Pro) | Reports | vendor pricing page, 30 December, Grok from the homepage |
+| [Gauge](https://www.withgauge.com/pricing) | Growth | $599 | 600 | 3 | Enterprise only | Ships work | vendor pricing page, 30 December |
+| [Geneo](https://geneo.app/) | Pro | $39.90 | credits or config | 4 | not offered | Ranks opportunities | vendor pricing page, 30 December |
+| [Ahrefs Brand Radar](https://ahrefs.com/brand-radar) | Lite plus indexes | $129 | credits or config | 8 as add ons | add on (Lite plus indexes) | Reports | vendor pricing page, 30 December, Lite price carried over |
 <!-- TABLE:END -->
 
 "After the data" is what a self serve plan does once answers are collected. **Reports** means dashboards and exports. **Ranks opportunities** means a scored list of what to do next that your team then executes. **Ships work** means the plan produces drafts, tasks or outreach targets inside the product. Review scores were left out on purpose.
 
-Two rows were corrected from vendor pages on 30 October 2026, because earlier figures no longer matched them. PromptMonitor's Starter is $39 for 25 prompts on ChatGPT, Gemini and Perplexity only, and the eight model list starts at Growth ($79). Gauge's $599 Growth plan covers ChatGPT, AI Mode and Copilot, with the other core platforms on Enterprise and Claude or Grok only through your own API keys.
+Every row was rechecked on 30 December, heading into 2027, and several moved. AI Rank Checker dropped its wallet for a $499 subscription, Profound retired its self serve plans, Otterly and Writesonic now let you pick any three engines, and Scrunch Core grew to eight. PromptMonitor's Starter is $39 for 25 prompts on ChatGPT, Gemini and Perplexity only, and the eight model list starts at Growth ($79). Gauge's $599 Growth plan covers ChatGPT, AI Mode and Copilot, with the other core platforms on Enterprise and Claude or Grok only through your own API keys.
 
 ## Notes on each tool
 
 **AIclicks.** An [AI search visibility](https://aiclicks.io/) platform that pairs tracking with an action layer split into content to create, sources to earn mentions on and communities to engage in. Starter is $59 for 30 prompts and 3 models picked from 13, Pro is $189 for 150 prompts and 4 models with API, MCP and GA4, Business is $499 for 300 prompts and 6 models. The pricing page labels Claude, Grok, Perplexity, Mistral, DeepSeek, Qwen and Meta as API collected. Note that "10+ engines" describes the pool, not what one plan runs at once, and the solver models it that way. 3 day trial.
 
-**AI Rank Checker.** A prepaid wallet with no subscription, covering ChatGPT, Gemini, Claude, Perplexity, AI Mode, AI Overviews and Grok. It answers "where do things stand today" and stops there, with no citation analysis or trend history. Good for a quarterly check, expensive as a daily habit.
+**AI Rank Checker.** Acquired by Cognizo, and the prepaid wallet is retired. What is sold now is a subscription, Growth at $499 for 150 prompts and 8 articles a month or Pro at $999 for 350 prompts and 20 articles, each across five platforms. Claude and Grok are in the platform list, and the solver treats the five as your choice, which is worth confirming in the demo.
 
-**AI Peekaboo.** Configurable pricing from about $29 a month, set by prompts, models and refresh frequency. ChatGPT, Gemini, Perplexity, AI Overviews and AI Mode are core, Claude and Copilot are add ons. API and MCP access on paid plans is the reason engineers shortlist it.
+**AI Peekaboo.** Configurable pricing from about $30 a month, set by prompts, models and refresh frequency. ChatGPT, Gemini, Perplexity, AI Overviews, AI Mode, Copilot and Meta AI are priced alike, and Claude adds $0.20 per check. API and MCP access on paid plans is the reason engineers shortlist it.
 
-**Profound.** Starter is $99 for ChatGPT only. Growth at $399 adds Perplexity and AI Overviews. Gemini, Claude and the rest, plus the content Agents, sit on Enterprise. Its Prompt Volumes dataset is unusual in the category and is the main reason to pay Enterprise prices.
+**Profound.** The $99 Starter and $399 Growth plans are gone. Everything, including ChatGPT tracking and the content Agents, now sits on a custom Enterprise contract sold through a demo. Its Prompt Volumes dataset is unusual in the category and is the main reason to pay Enterprise prices.
 
-**Scrunch AI.** Core is $250 for 125 prompts across ChatGPT, Perplexity, AI Overviews and Copilot. The distinctive part is AXP, which detects AI crawlers at the CDN edge (Akamai, Cloudflare, Vercel) and serves them a structured version of the site. Engine coverage on Core is narrower than Peec's pool.
+**Scrunch AI.** Core is $250 for 125 prompts across eight engines, with Claude as an Enterprise add on. The distinctive part is AXP, which detects AI crawlers at the CDN edge (Akamai, Cloudflare, Vercel) and serves them a structured version of the site. A 7 day trial is available.
 
-**AthenaHQ.** $295 a month self serve with eight engines included, Claude among them, and an Action Center that assigns tasks. Shopify and GA4 revenue attribution is the selling point. No free trial, and API access is Enterprise.
+**AthenaHQ.** $295 a month self serve with eight engines included, Claude among them, and an Action Center that assigns tasks. Shopify and GA4 revenue attribution is the selling point. A free Essential plan covers five engines without Claude, and API access is a paid add on.
 
-**Writesonic.** Tracking bolted onto a content suite. Self serve plans track ChatGPT, Gemini and AI Overviews only, with full coverage on Enterprise. Makes sense when article volume is the real goal.
+**Writesonic.** Tracking bolted onto a content suite. Self serve plans track any three platforms you choose, from $99 a month or $79 billed yearly. All 13 platforms need Enterprise, where Claude is an add on. Makes sense when article volume is the real goal.
 
-**Otterly AI.** Lite at $29 tracks 15 prompts on ChatGPT, AI Overviews, Perplexity and Copilot, with Claude, AI Mode and Gemini sold as add ons. Fast setup and scheduled reports. The solver flags it as "+ add ons" because the add on prices are not on the page.
+**Otterly AI.** Lite at $29 tracks 20 prompts on any three engines you choose, Claude and Grok included, and the bigger plans raise the prompt count but keep the limit of three. Fast setup and scheduled reports. The solver counts Meta AI and Meta Muse as one engine. The page showed euros on the last check, so the dollar prices are carried over.
 
 **PromptMonitor.** Pulls author emails, social profiles and domain metrics for cited sources, which shortens outreach research. Growth at $79 tracks eight models daily. Prompt caps are tight at 25, 50 and 150.
 
@@ -174,9 +174,9 @@ Two rows were corrected from vendor pages on 30 October 2026, because earlier fi
 
 **Gauge.** $599 Growth with 600 daily prompts, a content engine writing 18 articles a month and a ChatGPT ads tracker. Only three platforms on Growth. Built for teams that have already committed budget to the channel.
 
-**Geneo.** White label client portals on your own domain from $129 on agency plans. ChatGPT, Perplexity and AI Overviews only. The delivery layer is the product.
+**Geneo.** White label client portals on your own domain from $129 on agency plans. ChatGPT, Gemini, Perplexity and AI Overviews, with no Claude. The delivery layer is the product.
 
-**Ahrefs Brand Radar.** A research tool rather than a tracker: it reads a large index of search backed prompts instead of a list you write. Needs an Ahrefs plan from $129, plus $199 per AI index or $699 for all six, so roughly $828 for full coverage. No Claude.
+**Ahrefs Brand Radar.** A research tool rather than a tracker: it reads a large index of search backed prompts instead of a list you write. Needs an Ahrefs plan from $129, plus $199 per AI index or $699 for all of them, so roughly $828 for full coverage. Claude and Grok are now on the list of platforms.
 
 ## Staying on Peec: plan the credit pool
 
@@ -206,15 +206,15 @@ Six clients already pass the 25,000 Growth pool, and one extra model on the larg
 
 ### What are the best Peec AI alternatives?
 
-It depends on the engines you need, which is the point of this repo. For ChatGPT, Claude, Gemini and Perplexity at 100 prompts, the self serve options are Rankscale, PromptMonitor, AIclicks, AthenaHQ and AI Rank Checker, with AI Peekaboo and Otterly reaching it through add ons. Run `solve.py` with your own list to get your own answer.
+It depends on the engines you need, which is the point of this repo. For ChatGPT, Claude, Gemini and Perplexity at 100 prompts, the self serve options are Rankscale, PromptMonitor, AIclicks, AthenaHQ, AI Rank Checker and Ahrefs Brand Radar, with AI Peekaboo reaching it through a per check fee for Claude. Run `solve.py` with your own list to get your own answer.
 
 ### Which alternatives to Peec AI track Claude without Enterprise?
 
-AIclicks (as one of your picks), AthenaHQ, PromptMonitor from Growth, Rankscale and AI Rank Checker include it. AI Peekaboo and Otterly sell it as an add on. Peec, Profound, Scrunch, Writesonic and Gauge keep it behind Enterprise or your own API keys.
+AIclicks (as one of your picks), AthenaHQ, PromptMonitor from Growth, Rankscale and AI Rank Checker include it, and Otterly offers it as one of your three picks. AI Peekaboo bills it per check and Ahrefs sells it as an index. Peec, Profound, Scrunch, Writesonic and Gauge keep it behind Enterprise or your own API keys.
 
 ### What is the cheapest of the best alternatives to Peec AI?
 
-On list price, AI Peekaboo and Otterly Lite start at $29 and PromptMonitor at $39. Cheapest for your requirement is a different question, because add ons and prompt caps move the number. That is what the Monthly column in step 2 computes.
+On list price, Otterly Lite starts at $29, AI Peekaboo at $30 and PromptMonitor at $39. Cheapest for your requirement is a different question, because add ons and prompt caps move the number. That is what the Monthly column in step 2 computes.
 
 ### Does a higher engine count mean better coverage?
 
@@ -224,7 +224,7 @@ Only if those engines give different answers in your category. In the sample dat
 
 Prices and plans change every few months. Fix a fact in [tools.yaml](tools.yaml) with a link to the vendor page, run `python render_table.py --write` and open a pull request. CI fails if the tables and the data disagree. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Peec AI, AIclicks, PromptMonitor, Gauge, Otterly and AI Peekaboo plan facts were rechecked on their pricing pages on 30 October 2026, and the "Facts from" column says which rows were not. The solver, the engine overlap method, the credit planner and the sample data are original to this repo. Confirm prices with each vendor before buying.
+Plan facts were rechecked on vendor pages on 30 December, heading into 2027, and the "Facts from" column marks any figure that was carried over. The solver, the engine overlap method, the credit planner and the sample data are original to this repo. Confirm prices with each vendor before buying.
 
 ## License
 

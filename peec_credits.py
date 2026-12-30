@@ -6,7 +6,7 @@ Plan a Peec AI agency credit pool before you buy one, or before you leave.
     python peec_credits.py examples/clients.example.csv --plus-model acme-dental
 
 Peec agency plans sell a pool of credits that you allocate across client
-projects. The rules, from peec.ai/pricing-agencies (checked 30 October 2026):
+projects. The rules, from peec.ai/pricing-agencies (checked 30 December):
 
     1 prompt x 1 model x 1 day = 1 credit, so 30 credits per prompt per model
     minimum allocation per project is 900 credits
